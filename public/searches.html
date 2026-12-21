@@ -1,0 +1,51 @@
+<html>
+    <head>
+        <title>Searches!</title>
+        <script src="/libs/persianjs/persian.js"></script>
+        <script src="/libs/sweetalert2/dist/sweetalert2.all.min.js"></script>
+        <script src="searches.js" defer></script>
+        <link rel="stylesheet" href="/finalProject.css">
+    </head>
+
+    <body>
+        <nav id="mainNav">
+            <ul>
+                <li><a href="homePage.html">Home</a></li>
+                <li><a href="searches.html">Search</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+
+        <h1>Here you can search topics to compare!</h1>
+
+        <div class="searchBar">
+            <input id="searchBar" type="text" placeholder="Search">
+
+            <p id="searchTip">
+                Tip: If you don't know how to type a Persian word, you can copy and paste it into the search bar!
+            </p>
+
+        <h3>Previous Searches</h3>
+        <div id="previousSearches"></div>
+            
+            
+
+            <button id="searchButton" type="submit">Search</button>
+        </div>
+
+        <br>
+        
+        <div id="comparisonResults">
+            
+            <div id="englishResults">
+                <h2>English Wikipedia</h2>
+                <div id="englishWikiResults"></div>
+            </div>
+                
+
+            <div id="persianResults" lang="fa">
+                <h2>ویکی‌پدیای فارسی</h2>
+                <div id="persianWikiResults"></div>
+        </div>
+    </body>
+</html>

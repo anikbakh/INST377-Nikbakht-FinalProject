@@ -9,12 +9,19 @@ const port = 3000;
 dotenv.config();
 
 app.use(bodyParser.json());
+app.use(express.static(__dirname + '/public'));
+app.use('/libs', express.static(__dirname + '/node_modules'));
 
 // Initialize Supabase Client
-const supabaseUrl = 'process.env.SUPABASE_URL';
-const supabaseKey = 'process.env.SUPABASE.KEY';
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 
+app.get('/', (req, res) =>{
+    res.sendFile('public/homePage.html', { root: __dirname});
+})
+
+// Retrieve all pages
 app.get('/searches', async (req, res) =>{
     console.log('Attempting to get all pages')
 
@@ -42,9 +49,9 @@ app.post('/searches', async (req,res) => {
 
     const { data, error } = await supabase.from('searches').insert([
         {
-            searchTerm: searchTerm,
-            englishQuery: englishQuery,
-            persianQuery: persianQuery,
+            search_term: searchTerm,
+            english_query: englishQuery,
+            persian_query: persianQuery,
         },
     ])
     
@@ -62,32 +69,63 @@ app.post('/searches', async (req,res) => {
 
 });
 
-app.use(express.static(__dirname + '/public'))
-
-app.get('/hello', (req, res) => {
-    const output = {
-        phrase: 'Hello World!'
-    };
-
-    console.log('User attempted to call Hello API')
-
-    res.json(output);
-});
-
 app.get('/home', (req,res) =>{
     res.sendFile('public/homePage.html', {root: __dirname});
 });
 
-app.get('/help', (req,res) =>{
-    res.sendFile('public/helpPage.html', {root: __dirname});
+app.get('/about', (req,res) =>{
+    res.sendFile('public/about.html', {root: __dirname});
+});
+
+
+// creating wikipedia endpoint and retrieving language
+app.get('/api/search', async (req, res) =>{    
+    const topic = req.query.topic;
+    const language = req.query.language;
+
+    if (!topic || (language !== 'en' && language !== 'fa')) {
+        res.status(400).json({ message: 'Invalid topic or language' });
+        return;
+    }
+    
+
+    let wikiURL;
+    if (language === 'en'){
+        wikiURL = 'https://en.wikipedia.org/w/api.php';
+    } else{
+        wikiURL = 'https://fa.wikipedia.org/w/api.php';
+    }
+
+    //parameters for wiki search
+    const params = new URLSearchParams({
+        action: 'query',
+        list: 'search',
+        srsearch: topic,
+        format: 'json'
+    });
+
+//adding parameters to url
+    const apiURL = `${wikiURL}?${params}`;
+
+    console.log(apiURL);
+
+    //adding user-agent for wiki api to work
+    const response = await fetch(apiURL,{
+        headers:{
+            'User-Agent': 'PersianEnglishWikiComparison/1.0 (student project)'
+        }
+    });
+
+    const data = await response.text();
+
+    console.log(data);
+
+    res.send(data);
 });
 
 app.use((req, res) => {
     res.status(404).sendFile('public/404.html', {root: __dirname});
 });
-
-
-
 
 app.listen(port, () =>{
     console.log(`Express app listening on port: ${port}`);  

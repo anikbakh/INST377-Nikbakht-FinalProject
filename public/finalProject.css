@@ -1,0 +1,140 @@
+body{
+    font-family: 'Inter', sans-serif;
+    background-color: #e6e4da;
+}
+
+[lang="fa"] {
+    font-family: 'Noto Sans Arabic', sans-serif;
+    direction: rtl;
+}
+
+#mainNav{
+    text-align: center;
+    background-color: #a9aca9;
+    padding: 2px;
+    color: #2e2e2e;
+}
+
+#mainNav a{
+    color: #2e2e2e
+}
+
+#mainNav li{
+    display: inline-block;
+    padding: 10px;
+}
+
+#mainNav li:hover{
+    background-color: #6b7b84;
+}
+
+
+#searchBar{
+    height: 30px;
+    width: 400px;
+    padding: 8px;
+    border-radius: 6px;
+    gap: 10px;
+}
+
+#comparisonResults{
+    text-align: center;
+}
+
+#searchButton{
+    background-color: #6b7b84;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+
+}
+
+#searchTip{
+    text-align: left;
+    font-size: 13px;
+    color: #6b7b84;
+    margin-top: 8px;
+}
+
+#searchButton:hover {
+    background-color: #52636c;
+}
+
+#comparisonResults {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 30px;
+    margin: 30px auto;
+    max-width: 1200px;
+}
+
+#englishResults, #persianResults {
+    flex: 1;
+    min-width: 0;
+    min-height: 300px;
+    padding: 20px;
+    background-color: #a9aca9;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+#englishResults {
+    text-align: left;
+}
+
+#persianResults {
+    direction: rtl;
+    text-align: right;
+}
+
+
+#languageComparison, #howItWorks{
+    display: flex;
+    margin: 25px auto;
+    max-width: 900px;
+    gap: 25px;
+}
+
+
+.languageBox,
+.stepBox {
+    flex: 1;
+    padding: 20px;
+    background-color: #f5f3ec;
+    border-radius: 10px;
+    text-align: center;
+}
+
+[lang="fa"] {
+    direction: rtl;
+    font-family: 'Noto Sans Arabic', sans-serif;
+}
+
+#startComparing {
+    text-align: center;
+    margin: 40px auto;
+}
+
+#startButton {
+    display: inline-block;
+    background-color: #6b7b84;
+    color: white;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+#startButton:hover {
+    background-color: #465761;
+}
+
+#aboutPara{
+    text-align: center;
+    background-color: #6b7b84;
+    padding: 20px;
+    font-size: medium;
+}
