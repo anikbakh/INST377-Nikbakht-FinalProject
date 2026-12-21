@@ -1,6 +1,6 @@
 # WikiCompare Developer Manual
 
-1. Project Overview
+## 1. Project Overview
 #### WikiCompare is a tool designed to help users explore and compare information across English and Persian versions of Wikipedia. Wikipedia is a collaboratively edited online encyclopedia, meaning that contributors can create and edit articles. Although articles in different language editions may cover the same topic, their content, organization, and perspectives can differ.
 
 ## Application Structure
@@ -17,7 +17,7 @@
 - package.json: Lists project dependencies and application scripts.
 - vercel.json: Contains configuration for deployment through Vercel.
 
-2. How to install WikiCompare
+## 2. How to install WikiCompare
 #### Developers should have the following installed:
 - Node.js
 - npm (Node Package Manager)
@@ -54,7 +54,7 @@ SUPABASE_KEY=your_supabase_anon_key
 
 
 
-3. How to run WikiCompare on a server
+## 3. How to run WikiCompare on a server
 #### After installing the dependencies and configuring the .env file, start the application from the main project terminal:
 ##### npm start
 ##### The Express server runs locally on port 3000.
@@ -67,7 +67,7 @@ http://localhost:3000
 
 
 
-4. APIs for WikiCompare
+## 4. APIs for WikiCompare
 The Express server includes three API endpoints:
 
 ### GET /searches
@@ -112,7 +112,7 @@ Retrieves search results from Wikipedia using the external Wikipedia API.
 
 
 
-5. Database Information
+## 5. Database Information
 
 WikiCompare uses Supabase as its database service. The application stores previous search terms so users can view searches that were made previously.
 
@@ -132,7 +132,7 @@ Supabase connection credentials are loaded through environment variables in the 
 
 
 
-6. Testing
+## 6. Testing
 
 WikiCompare currently relies on manual testing. The following steps can be used to verify that the main application features are working:
 
@@ -148,7 +148,7 @@ WikiCompare currently relies on manual testing. The following steps can be used 
 
 
 
-7. Known Bugs and Limitations
+## 7. Known Bugs and Limitations
 - Wikipedia API requests may occasionally fail or be rate-limited, which can prevent search results from loading.
 - The English and Persian queries currently use the same entered search term. The application does not automatically translate search terms between languages.
 - Search results depend on the availability and content of the Wikipedia APIs.
